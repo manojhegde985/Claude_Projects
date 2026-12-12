@@ -1,24 +1,39 @@
-# claude-ask
+# Claude Ask
 
-Needs Java 17+ and Gradle (or open in IntelliJ, which sets it up for you).
+A Spring Boot app that answers questions with Claude and can answer from files in the `notes/` folder using retrieval-augmented generation (RAG).
 
-One-time, generate the Gradle wrapper:
+## Run
 
-    gradle wrapper
+Requires Java 17 or later. Set your Anthropic API key, then start the app from the project directory:
 
-Run:
+```powershell
+$env:ANTHROPIC_API_KEY = "your-api-key"
+.\gradlew.bat bootRun
+```
 
-    export ANTHROPIC_API_KEY=your_key_here
-    ./gradlew bootRun
+On macOS or Linux:
 
-Test:
+```bash
+export ANTHROPIC_API_KEY="your-api-key"
+./gradlew bootRun
+```
 
-    curl -X POST localhost:8080/ask \
-      -H "Content-Type: application/json" \
-      -d '{"question":"What is a Spring Boot starter?"}'
+The server starts at `http://localhost:8080`. Keep the API key in an environment variable; do not commit it to the repository.
 
-RAG test (reads the .md, .txt and .pdf files in the notes/ folder):
+## Example requests
 
-    curl -X POST localhost:8080/rag/ask \
-      -H "Content-Type: application/json" \
-      -d '{"question":"Which AWS storage can be shared by many EC2 instances?"}'
+Ask Claude a general question:
+
+```bash
+curl -X POST http://localhost:8080/ask \
+  -H "Content-Type: application/json" \
+  -d '{"question":"What is a Spring Boot starter?"}'
+```
+
+Ask a question based on the supported `.md`, `.txt`, or `.pdf` files in `notes/`:
+
+```bash
+curl -X POST http://localhost:8080/rag/ask \
+  -H "Content-Type: application/json" \
+  -d '{"question":"Which AWS storage can be shared by many EC2 instances?"}'
+```
